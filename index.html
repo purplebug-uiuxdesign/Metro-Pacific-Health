@@ -325,8 +325,8 @@ body.view-mobile{min-width:0}
 /* sticky header: original scrolls away with the hero; a white copy slides in below the status bar once past the hero, on scroll up */
 .m1-head[data-mhead],.m2-head[data-mhead]{position:relative}
 .m-stick{position:sticky;top:50px;height:0;z-index:35}
-.m-stick>header{position:absolute!important;left:0;right:0;top:0;margin:0!important;transform:translateY(calc(-100% - 50px));transition:transform .35s var(--ease),background-color .3s}
-.m-stick.show>header{transform:none}
+.m-stick>header{position:absolute!important;left:0;right:0;top:0;margin:0!important;transform:translateY(calc(-100% - 64px));visibility:hidden;transition:transform .35s var(--ease),background-color .3s,visibility 0s .35s}
+.m-stick.show>header{transform:none;visibility:visible;transition:transform .35s var(--ease),background-color .3s,visibility 0s}
 .m-stick.instant>header{transition:none}
 .mpage.menu-open .m-stick{display:none}
 
@@ -350,6 +350,67 @@ body.view-mobile{min-width:0}
 /* mobile menu: page behind is locked, only the menu panel scrolls */
 .mscroll.menu-lock{overflow:hidden}
 .m-menu{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.m-menu::-webkit-scrollbar{display:none}
+
+/* Style 2 hero headline: word-by-word blur/fade/rise, no clipping mask */
+.s2-h1 .line{overflow:visible;padding-bottom:0;margin-bottom:0}
+.s2-h1 .line>span{transform:none!important;animation:none!important}
+.s2-h1 .w{display:inline-block;opacity:0;white-space:pre}
+.page.entered .s2-h1 .w{animation:wordIn 1s var(--ease-out) calc(var(--d,0s) + var(--wd,0s)) both}
+@keyframes wordIn{0%{opacity:0;transform:translateY(.35em);filter:blur(10px)}60%{filter:blur(0)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){.s2-h1 .w{opacity:1!important;animation:none!important}}
+
+/* ---- Mobile design notes (from Figma low-fi mobile annotations, node 9773:115) ---- */
+.mview{position:relative}
+.mdn-panel{display:none;position:absolute;top:28px;left:calc(50% + 201px + 40px);width:320px;max-height:calc(100vh - 150px);overflow-y:auto;font-family:Inter,system-ui,sans-serif;color:#121417}
+body.dd-on.view-mobile .mdn-panel{display:flex;flex-direction:column;gap:10px}
+.mdn-h{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#6b6b73;padding:4px 2px 2px}
+.mdn-card{display:flex;gap:12px;text-align:left;background:#fff;border:1px solid #e4e4e7;border-radius:14px;padding:14px;box-shadow:0 4px 14px rgba(18,20,23,.06);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.mdn-card:hover,.mdn-card.on{border-color:#0d99ff;box-shadow:0 0 0 3px rgba(13,153,255,.18)}
+.mdn-n{flex:none;width:24px;height:24px;border-radius:999px;background:#0d99ff;color:#fff;font:600 12px/24px Inter,sans-serif;text-align:center}
+.mdn-c{display:flex;flex-direction:column;gap:6px;min-width:0}
+.mdn-tag{align-self:flex-start;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f4f4f5;color:#52525b}
+.mdn-tag.Kept{background:#e8f5ee;color:#1f7a4d}.mdn-tag.Removed{background:#fdecec;color:#b42318}.mdn-tag.Merged{background:#e7f1fb;color:#0164b5}.mdn-tag.Renamed{background:#fff4e0;color:#9a5b00}
+.mdn-t{font-size:14px;line-height:1.45;color:#3f3f46}.mdn-t b{color:#121417;font-weight:600}
+.mdn-src{font-size:11px;color:#8a8a93;padding:2px}
+.mview .dd-target.mdn-pin{z-index:60}
+@media (max-width:1180px){.mdn-panel{position:static;width:402px;max-height:none}}
+
+/* draggable marquees (mobile): JS drives the position; drag left/right, then auto-scroll resumes */
+.m1-trust-row,.m2-marquee{touch-action:pan-y;cursor:grab;user-select:none}
+.m1-trust-row.dragging,.m2-marquee.dragging{cursor:grabbing}
+.m1-ttrack.js,.m2-mtrack.js{animation:none!important;will-change:transform}
+.m1-trust-row img,.m2-marquee img{-webkit-user-drag:none;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.m1-trust-row{overflow:hidden}}
+
+/* style 2 mobile footer: full-bleed, square corners (Figma) */
+.m2-foot{padding:0}.m2-foot .card{border-radius:0;padding-left:16px;padding-right:16px;padding-bottom:36px}
+
+/* no white flashes at the edges of the phone: no rubber-band overscroll, and the area behind the page matches its top/bottom colors */
+.mphone{background:#0a0a0a}
+.mscroll{overscroll-behavior:none;background:#fff}
+.mscroll:has(.m1.on){background:linear-gradient(#0a0a0a 50%,#f4f4f5 50%)}
+.mscroll:has(.m2.on){background:linear-gradient(#13365f 50%,#121417 50%)}
+.mpage.on{background:#fff}
+
+/* desktop <-> mobile switch: the page shrinks into the phone / the phone opens out into the page; the toolbar stays put */
+.fx-toggle{view-transition-name:fx-bar}
+::view-transition-group(fx-bar){animation:none}
+::view-transition-old(fx-bar){display:none}
+::view-transition-new(fx-bar){animation:none}
+html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){mix-blend-mode:normal;transform-origin:50% 45%}
+html[data-vt=to-mobile]::view-transition-old(root){animation:vtShrink .42s cubic-bezier(.4,0,.2,1) both}
+html[data-vt=to-mobile]::view-transition-new(root){animation:vtRise .55s cubic-bezier(.22,1,.36,1) .12s both}
+html[data-vt=to-desktop]::view-transition-old(root){animation:vtFadeOut .3s cubic-bezier(.4,0,.2,1) both}
+html[data-vt=to-desktop]::view-transition-new(root){animation:vtOpen .55s cubic-bezier(.22,1,.36,1) .05s both}
+@keyframes vtShrink{to{opacity:0;transform:scale(.6);filter:blur(4px)}}
+@keyframes vtRise{from{opacity:0;transform:translateY(24px) scale(.97)}}
+@keyframes vtFadeOut{to{opacity:0;transform:scale(.96)}}
+@keyframes vtOpen{from{opacity:0;transform:scale(.6);border-radius:48px}}
+.mphone.vt-in{animation:vtRise .55s cubic-bezier(.22,1,.36,1) both}
+.page.vt-in{animation:vtOpen .55s cubic-bezier(.22,1,.36,1) both}
+
+/* desktop accreditation strip: logos + labels 1.1x */
+#s2Marquee .s2-logo{zoom:1.1}
 </style>
 </head>
 <body>
@@ -1870,26 +1931,141 @@ body.view-mobile{min-width:0}
   const vb = $$('.fx-vbtn'), ind = $('.fx-vind'), eye = $('.fx-eye');
   const style = () => +(($('.fx-btn.is-active') || {}).dataset?.style || 1);
   function moveV() { const a = vb.find(b => b.classList.contains('is-active')); if (!a || !ind) return; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft - 2}px)`; }
+  /* animated switch between desktop and mobile (View Transitions; CSS fallback) */
+  const vtReduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function switchView(v) {
+    const isM = document.body.classList.contains('view-mobile');
+    if ((v === 'mobile') === isM) return;
+    const html = document.documentElement;
+    if (document.startViewTransition && !vtReduce) {
+      html.dataset.vt = v === 'mobile' ? 'to-mobile' : 'to-desktop';
+      const t = document.startViewTransition(() => setView(v));
+      t.finished.finally(() => { delete html.dataset.vt; });
+    } else {
+      setView(v);
+      if (!vtReduce) { const el = v === 'mobile' ? $('.mphone') : $('.page.is-active'); if (el) { el.classList.remove('vt-in'); void el.offsetWidth; el.classList.add('vt-in'); setTimeout(() => el.classList.remove('vt-in'), 700); } }
+    }
+  }
   function setView(v) {
     const m = v === 'mobile';
     vb.forEach(b => { const on = b.dataset.view === v; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on); }); moveV();
-    if (m && eye.classList.contains('is-on')) eye.click();
-    eye.disabled = m; eye.title = m ? 'Design notes are available in the desktop view' : '';
+    eye.disabled = false; eye.title = '';
     document.body.classList.toggle('view-mobile', m);
     if (m && window.MPH_MOBILE) window.MPH_MOBILE.show(style());
     scrollTo(0, 0);
     try { localStorage.setItem('mph-view', v); } catch (e) {}
   }
-  vb.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  vb.forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
   $$('.fx-btn').forEach(b => b.addEventListener('click', () => { if (document.body.classList.contains('view-mobile') && window.MPH_MOBILE) window.MPH_MOBILE.show(+b.dataset.style); }));
   document.addEventListener('keydown', e => {
     if (e.target.closest('input, textarea')) return;
-    if (e.key === 'm' || e.key === 'M') setView(document.body.classList.contains('view-mobile') ? 'desktop' : 'mobile');
+    if (e.key === 'm' || e.key === 'M') switchView(document.body.classList.contains('view-mobile') ? 'desktop' : 'mobile');
     if ((e.key === '1' || e.key === '2') && document.body.classList.contains('view-mobile') && window.MPH_MOBILE) setTimeout(() => window.MPH_MOBILE.show(+e.key), 0);
   });
   requestAnimationFrame(moveV); addEventListener('resize', moveV); document.fonts && document.fonts.ready.then(moveV);
   let start = 'desktop'; try { start = localStorage.getItem('mph-view') || 'desktop'; } catch (e) {}
   if (start === 'mobile') setView('mobile');
+})();
+</script>
+<script id="s2-h1-words">
+(function () {
+  /* split the style 2 hero headline into words so each one fades/rises in on its own */
+  let n = 0;
+  document.querySelectorAll('.s2-h1 .line > span').forEach(line => {
+    const words = line.textContent.trim().split(/\s+/);
+    line.textContent = '';
+    words.forEach((w, i) => {
+      const el = document.createElement('span'); el.className = 'w'; el.style.setProperty('--wd', (n++ * 0.06) + 's');
+      el.textContent = w + (i < words.length - 1 ? ' ' : ''); line.appendChild(el);
+    });
+  });
+})();
+</script>
+<script id="mobile-design-notes">
+(function () {
+  /* Design notes for the mobile preview — text from the Figma low-fi mobile annotations (node 9773:115) */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const mv = $('#mview'), sc = $('#mScroll'); if (!mv || !sc) return;
+  const N = [
+    ['Kept', '<b>Mobile header:</b> search and menu buttons. The menu contains the same items as the desktop menu.', { 1: '.m1 [data-mhead]', 2: '.m2 [data-mhead]' }, { bottom: '-13px', left: '14px' }],
+    ['Removed', '<b>No large photo at the top on mobile.</b> The search panel is the first thing people see, and the page loads faster for visitors on mobile data.', { 1: '.m1-hero', 2: '.m2-hero' }, { top: '150px', right: '14px' }],
+    ['Merged', '<b>Hospital finder on mobile:</b> facility type and region as dropdowns/tabs, plus a city search. Three hospitals are shown, then a button to see all 70+ facilities. The map is a secondary option.', { 1: '.m1 .m1-sec.m1-grey', 2: '.m2 .m2-sec.grey' }, { top: '20px', right: '14px' }],
+    ['Renamed', '<b>Footer groups open and close</b> on mobile to save space (For patients / About MPH / Work with us). FAQ is under For patients.', { 1: '.m1-foot', 2: '.m2-foot' }, { top: '14px', right: '26px' }],
+  ];
+  /* side panel */
+  const panel = document.createElement('div'); panel.className = 'mdn-panel'; panel.setAttribute('aria-label', 'Mobile design notes');
+  panel.innerHTML = '<p class="mdn-h">Mobile design notes</p>';
+  const cards = N.map(([cat, html], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mdn-card';
+    b.innerHTML = `<span class="mdn-n">${i + 1}</span><span class="mdn-c"><span class="mdn-tag ${cat}">${cat}</span><span class="mdn-t">${html}</span></span>`;
+    b.addEventListener('click', () => go(i)); panel.appendChild(b); return b;
+  });
+  const src = document.createElement('p'); src.className = 'mdn-src'; src.textContent = 'Source: Figma low-fi wireframe, Homepage — Mobile 390'; panel.appendChild(src);
+  mv.appendChild(panel);
+  /* numbered pins inside the phone */
+  const pins = { 1: [], 2: [] };
+  N.forEach(([, , hosts, pos], i) => [1, 2].forEach(st => {
+    const host = $(hosts[st], mv); if (!host) return;
+    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dd-target mdn-pin'; b.textContent = i + 1;
+    b.setAttribute('aria-label', `Mobile design note ${i + 1}`);
+    for (const k of ['top', 'left', 'right', 'bottom']) if (pos[k] != null) b.style[k] = pos[k];
+    if (pos.y) b.style.setProperty('--ty', pos.y);
+    b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); mark(i); cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    host.appendChild(b); pins[st][i] = b;
+  }));
+  function mark(i) {
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+    $$('.mdn-pin', mv).forEach(p => p.classList.toggle('is-open', p.textContent === String(i + 1)));
+  }
+  function go(i) {
+    mark(i);
+    const page = $('.mpage.on', mv); const st = page ? +page.dataset.style : 1; const pin = pins[st][i]; if (!pin) return;
+    const host = pin.parentElement; let y = 0, el = host;
+    while (el && el !== sc) { y += el.offsetTop; el = el.offsetParent; if (el && !sc.contains(el)) break; }
+    sc.scrollTo({ top: Math.max(0, y - 120), behavior: 'smooth' });
+  }
+  /* the toolbar switch now works in the mobile view too */
+  const eye = $('.fx-eye');
+  if (eye) {
+    const enable = () => { eye.disabled = false; eye.title = ''; };
+    $$('.fx-vbtn').forEach(b => b.addEventListener('click', () => setTimeout(enable, 0)));
+    document.addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') setTimeout(enable, 0); });
+    enable();
+  }
+})();
+</script>
+<script id="mobile-marquee-drag">
+(function () {
+  /* Accreditation strips in the mobile preview: auto-scroll right to left, can be dragged both ways,
+     and keep scrolling on their own from wherever they were let go. */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  [['.m1-trust-row', '.m1-ttrack', 28], ['.m2-marquee', '.m2-mtrack', 34]].forEach(([rs, ts, speed]) => {
+    const row = document.querySelector(rs), track = row && row.querySelector(ts); if (!row || !track) return;
+    track.classList.add('js');
+    let x = 0, last = 0, drag = null, moved = false, hover = false;
+    const half = () => track.scrollWidth / 2;
+    const wrap = v => { const h = half(); if (!h) return v; v %= h; return v > 0 ? v - h : v; };
+    function tick(t) {
+      const dt = last ? Math.min(64, t - last) / 1000 : 0; last = t;
+      if (!drag && !hover && !reduce && row.offsetParent) x = wrap(x - speed * dt);
+      track.style.transform = `translate3d(${x}px,0,0)`;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    row.addEventListener('pointerleave', () => { hover = false; });
+    row.addEventListener('pointerdown', e => { drag = { x0: e.clientX, s0: x, id: e.pointerId }; moved = false; });
+    addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x0;
+      if (!moved && Math.abs(dx) > 4) { moved = true; row.classList.add('dragging'); try { row.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (moved) x = wrap(drag.s0 + dx);
+    });
+    const end = e => { if (!drag || (e && e.pointerId !== drag.id)) return; drag = null; row.classList.remove('dragging'); if (e && e.pointerType !== 'mouse') hover = false; };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    row.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  });
 })();
 </script>
 </body>
