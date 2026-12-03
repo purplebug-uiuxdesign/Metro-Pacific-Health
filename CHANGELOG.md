@@ -9,6 +9,21 @@ Each entry lists what changed and why, grouped by style (Style 1 = Minimalist Sw
 
 ---
 
+## 2026-12-03 · Mobile heroes: one photo each
+
+**PR #4: Mobile heroes show a single photo**
+
+### Style 1 · Minimalist Swiss
+- **Mobile hero** now shows one static photo (the scrubs close-up from desktop slide 1) with the dark fade at the bottom, matching Figma. The dots and arrows still change the headline and paragraph, but the photo stays the same so the page loads fast.
+
+### Style 2 · Humanist Healthcare
+- **Mobile hero** now shows one static building photo, cropped as in Figma, under the blue and navy tint. It still fades to white behind the logo strip.
+
+### Both styles
+- Removed the "No large photo at the top on mobile" design note, since it no longer applies.
+
+---
+
 ## 2026-12-03 · Hero slides, mobile refinements, review fixes
 
 **PR #2: Hero slides + mobile updates from Figma**

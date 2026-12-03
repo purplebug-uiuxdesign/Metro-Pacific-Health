@@ -1059,6 +1059,7 @@ html[data-vt=to-desktop]::view-transition-new(root){animation:vtOpen .55s cubic-
     <span class="m1-actions"><button type="button" class="m1-ib" aria-label="Search"><i data-ic="search"></i></button><button type="button" class="m1-ib" data-mmenu aria-label="Open menu"><i data-ic="menu"></i></button></span>
   </header>
   <section class="m1-hero">
+    <img class="m-bg" data-ref="#s1Hero .s1-hero-img" alt="">
     <span class="m1-hero-ov"></span>
     <div class="m1-hero-in">
       <p class="m1-kick"><span></span>Largest private hospital group in the Philippines</p>
@@ -1168,6 +1169,7 @@ html[data-vt=to-desktop]::view-transition-new(root){animation:vtOpen .55s cubic-
 <!-- ======== STYLE 2 · Humanist Healthcare (mobile) ======== -->
 <div class="mpage s2 m2" data-style="2">
   <section class="m2-hero">
+    <img class="m-bg" data-ref="#s2Hero .s2-hero-img" alt="">
     <span class="m2-hero-ov"></span>
     <div class="m-util m2-util">31 hospitals and 36 outpatient centers nationwide</div>
     <header class="m2-head" data-mhead>
@@ -1989,7 +1991,6 @@ html[data-vt=to-desktop]::view-transition-new(root){animation:vtOpen .55s cubic-
   const mv = $('#mview'), sc = $('#mScroll'); if (!mv || !sc) return;
   const N = [
     ['Kept', '<b>Mobile header:</b> search and menu buttons. The menu contains the same items as the desktop menu.', { 1: '.m1 [data-mhead]', 2: '.m2 [data-mhead]' }, { bottom: '-13px', left: '14px' }],
-    ['Removed', '<b>No large photo at the top on mobile.</b> The search panel is the first thing people see, and the page loads faster for visitors on mobile data.', { 1: '.m1-hero', 2: '.m2-hero' }, { top: '150px', right: '14px' }],
     ['Merged', '<b>Hospital finder on mobile:</b> facility type and region as dropdowns/tabs, plus a city search. Three hospitals are shown, then a button to see all 70+ facilities. The map is a secondary option.', { 1: '.m1 .m1-sec.m1-grey', 2: '.m2 .m2-sec.grey' }, { top: '20px', right: '14px' }],
     ['Renamed', '<b>Footer groups open and close</b> on mobile to save space (For patients / About MPH / Work with us). FAQ is under For patients.', { 1: '.m1-foot', 2: '.m2-foot' }, { top: '14px', right: '26px' }],
   ];
@@ -2130,6 +2131,14 @@ html[data-vt=to-desktop]::view-transition-new(root){animation:vtOpen .55s cubic-
 #s2Marquee{position:relative;bottom:auto;margin-top:auto;width:100%;flex:none}
 #s2Hero .s2-finder{margin-bottom:24px}
 #s2Hero{aspect-ratio:auto;min-height:max(960px,75vw)}
+
+/* Mobile heroes (Figma 9969:8203 / 9969:8550): one static photo each, no slideshow, so the page loads fast */
+.m1-hero{background:#1e2a36}
+.m1-hero-ov{background:linear-gradient(180deg,rgba(10,10,10,0) 10.976%,rgba(10,10,10,.78) 100%)}
+.m2-hero{background:#0172cf}
+.m2-hero .m-bg{opacity:1;object-position:60.7% 0}
+.m2-hero-ov{background:linear-gradient(180deg,rgba(255,255,255,0) 51.931%,rgba(255,255,255,.8) 75.965%,#fff 87.983%,#fff 100%),linear-gradient(180deg,rgba(11,46,87,.78) 0%,rgba(11,46,87,.48) 60%,rgba(11,46,87,0) 100%),linear-gradient(180deg,#1796ff 16.806%,rgba(25,138,231,0) 25.083%)}
+.m2.menu-open .m2-hero{background:#fff}
 </style><script id="hero-slides-js">
 (function(){
   var COPY=[
