@@ -9,6 +9,19 @@ Each entry lists what changed and why, grouped by style (Style 1 = Minimalist Sw
 
 ---
 
+## 2026-12-10 · Chatbot review fixes
+
+**PR #6: Chatbot copy and styling fixes**
+
+### Both styles
+- **Chat copy:** the first message now reads "Hello! Welcome to Metro Pacific Health. How can I help you today?" and every bot message is labelled "Mapee". The leftover "Mico" / "Welcome to Smicos" template copy is gone. The terms message still says "By continuing to use Smicos…", pending a decision on whose terms these are.
+- **Message bubbles:** capped at 75% of the chat area's width on desktop and mobile. This replaces the fixed 210px cap.
+
+### Style 1 · Minimalist Swiss
+- **Chat banner:** sharp corners, with no rounding on the banner or its images.
+
+---
+
 ## 2026-12-10 · Mapee chatbot and peeking hearts
 
 **PR #5: Mapee chatbot + peeking heart graphics**
@@ -18,7 +31,7 @@ Each entry lists what changed and why, grouped by style (Style 1 = Minimalist Sw
   - Desktop: the panel opens above the button and the button closes it.
   - Mobile: the panel slides up from the bottom as a full-width sheet and the button hides while it's open. The ×, Mapee's avatar or a tap outside closes it.
   - Not from Figma: the welcome banner rotates through the 3 campaign banners every 5 seconds, "I Refuse" returns to the welcome screen, and typed messages get short placeholder replies.
-  - **To fix before the client review:** the chat copy from the Smicos template still says "Mico" and "Welcome to Smicos" instead of Mapee / Metro Pacific Health.
+  - The chat copy was updated in PR #6 (Mapee name and Metro Pacific Health welcome).
 
 ### Style 1 · Minimalist Swiss
 - **Footer (desktop):** the heart graphic peeks in from the bottom-left and rises into place when the footer scrolls into view. The footer statement now sits directly under the logo, as in Figma.
