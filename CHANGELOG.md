@@ -9,6 +9,27 @@ Each entry lists what changed and why, grouped by style (Style 1 = Minimalist Sw
 
 ---
 
+## 2026-12-10 · Mapee chatbot and peeking hearts
+
+**PR #5: Mapee chatbot + peeking heart graphics**
+
+### Both styles
+- **Mapee chatbot added (desktop and mobile).** A robot button in the bottom-right opens the chat. The flow follows the Figma prototype: welcome screen with campaign banner → terms (I Agree / I Refuse) → conversation. Style 1 is square-cornered with white bot bubbles; Style 2 is rounded with dark bot bubbles.
+  - Desktop: the panel opens above the button and the button closes it.
+  - Mobile: the panel slides up from the bottom as a full-width sheet and the button hides while it's open. The ×, Mapee's avatar or a tap outside closes it.
+  - Not from Figma: the welcome banner rotates through the 3 campaign banners every 5 seconds, "I Refuse" returns to the welcome screen, and typed messages get short placeholder replies.
+  - **To fix before the client review:** the chat copy from the Smicos template still says "Mico" and "Welcome to Smicos" instead of Mapee / Metro Pacific Health.
+
+### Style 1 · Minimalist Swiss
+- **Footer (desktop):** the heart graphic peeks in from the bottom-left and rises into place when the footer scrolls into view. The footer statement now sits directly under the logo, as in Figma.
+- **Care areas section (desktop):** a heart peeks out from behind the service cards. It appears only after all the cards have finished their reveal.
+
+### Style 2 · Humanist Healthcare
+- **Footer (desktop):** the heart graphic peeks in from the bottom-left of the dark footer card.
+- **"Doctors in the network" card (desktop and mobile):** a heart peeks in from the top-right corner.
+
+---
+
 ## 2026-12-03 · Mobile heroes: one photo each
 
 **PR #4: Mobile heroes show a single photo**
